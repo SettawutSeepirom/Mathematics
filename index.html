@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ดวลเลขลับ</title>
+<meta name="claude:search" content="เกมเดาเลขเรียลไทม์สำหรับ 2 ผู้เล่นคนละอุปกรณ์ ใส่รหัสห้องและเลือกเป็นผู้เล่น 1 หรือ 2 โหมด 3 4 5 หลัก ตั้งเลขลับ สลับเดาทีละตา 30 วินาที มีปุ่มหยุดเกมและ Rematch ธีมสมุดกราฟคณิตศาสตร์ คล้าย Bulls and Cows หรือ Mastermind">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&family=STIX+Two+Text:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fd;--grid:#d9e4f5;--surf:#fff;--ink:#17202e;--mute:#5d6a7e;--line:#c9d6ea;--g:#2f9e5b;--y:#e8b11f;--x:#c9cfda;--xt:#7c8698;--a:#3552d6;--b:#d6477a;--danger:#c93b3b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1828;--grid:#16294a;--surf:#14213a;--ink:#e8ecf4;--mute:#92a0b6;--line:#2b3b58;--x:#2a3345;--xt:#6d7a90;--a:#7e97ff;--b:#f27aa6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1828;--grid:#16294a;--surf:#14213a;--ink:#e8ecf4;--mute:#92a0b6;--line:#2b3b58;--x:#2a3345;--xt:#6d7a90;--a:#7e97ff;--b:#f27aa6}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:"Prompt","Noto Sans Thai",system-ui,sans-serif;min-height:100vh}
+.deco span{position:fixed;font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-weight:700;color:var(--a);opacity:.14;font-size:clamp(44px,8vw,96px);pointer-events:none;z-index:0;line-height:1}
+main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:20px 14px 32px;text-align:center}
+h1{font-size:2rem;margin:6px 0 2px;font-weight:700}
+h1 i{font-family:"STIX Two Text",serif;color:var(--a);font-weight:700}
+.math{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:1.05rem;color:var(--mute);margin:2px 0 8px}
+p{margin:6px 0;color:var(--mute)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:4px 4px 0 var(--line)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;background:var(--a);color:#fff;cursor:pointer;margin:4px}
+.btn.b{background:var(--b)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sel{outline:3px solid var(--y)}
+.btn:disabled,.k:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.k:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input{font:inherit;font-size:1.3rem;font-weight:700;letter-spacing:.2em;text-align:center;width:11em;max-width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:6px;justify-content:center;margin:5px 0}
+.t{width:44px;height:50px;border-radius:9px;display:grid;place-items:center;font-size:1.5rem;font-weight:700;border:2px solid var(--line);background:var(--surf)}
+.t.g{background:var(--g);border-color:var(--g);color:#fff}
+.t.y{background:var(--y);border-color:var(--y);color:#1b1500}
+.t.x{background:var(--x);border-color:var(--x);color:var(--xt)}
+.t.on{border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{background:var(--surf);border:2px solid var(--line);border-radius:14px;padding:12px 6px;min-height:200px;opacity:.72}
+.col.act{opacity:1}
+.col.p0.act{border-color:var(--a)}.col.p1.act{border-color:var(--b)}
+.col h2{font-size:1rem;margin:0 0 8px}
+.p0 h2{color:var(--a)}.p1 h2{color:var(--b)}
+.bar{height:6px;background:var(--line);border-radius:4px;margin:6px 10px 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);width:100%;transition:width 1s linear}
+.bar.low i{background:var(--danger)}
+.time{font-weight:700;font-size:1.1rem}
+.msg{min-height:1.6em;color:var(--danger);font-weight:600;margin:10px 0 2px}
+.pause{background:var(--y);color:#1b1500;font-weight:700;border-radius:10px;padding:8px;margin:8px 0}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:360px;margin:8px auto}
+.k{font:inherit;font-weight:700;font-size:1.2rem;padding:12px 0;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+.k.go{background:var(--g);color:#fff;border-color:var(--g)}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.chip{display:inline-block;border-radius:20px;padding:3px 14px;font-weight:700;color:#fff}
+.win{font-size:1.6rem;font-weight:700;margin:4px 0}
+.code{font-family:"STIX Two Text",serif;font-style:italic;font-size:1.6rem;letter-spacing:.15em;color:var(--ink)}
+@media(max-width:480px){.t{width:34px;height:40px;font-size:1.2rem}.row{gap:4px}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true"><span style="left:3%;top:8%">∑</span><span style="right:4%;top:6%">π</span><span style="left:6%;top:42%">√</span><span style="right:3%;top:38%">∞</span><span style="left:2%;bottom:16%">÷</span><span style="right:5%;bottom:12%">∫</span><span style="left:46%;bottom:2%">±</span><span style="left:40%;top:1%">x²</span></div>
+<main id="app"></main>
+<script>
+(function(){
+var S={phase:'lobby',n:3,me:0,code:'',msg:'',t0:0,secret:'',ready:false,sec:['',''],turn:0,hist:[[],[]],cur:'',t:30,paused:false,pausedBy:0,awaiting:false,skip:false,win:-1};
+var R=null,timer=null,app=document.getElementById('app');
+var $=function(id){return document.getElementById(id)};
+function mk(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+var myCode=mk();
+
+function evalG(g,s){var r=[];for(var i=0;i<g.length;i++)r.push(g[i]===s[i]?'g':(s.indexOf(g[i])>-1?'y':'x'));return r}
+function valid(g){if(typeof g!=='string'||g.length!==S.n||!/^[0-9]+$/.test(g))return false;for(var i=0;i<g.length;i++)if(g.indexOf(g[i])!==i)return false;return true}
+function tiles(str,n,cls,mask){var h='<div class="row">';for(var i=0;i<n;i++){var c=str[i]||'';h+='<div class="t '+(cls?cls[i]:(c?'on':''))+'">'+(mask&&c?'●':c)+'</div>'}return h+'</div>'}
+function pad(en){
+  var h='<div class="pad">',d=en?'':' disabled';
+  for(var i=0;i<10;i++)h+='<button class="k" data-k="'+i+'"'+d+'>'+i+'</button>';
+  return h+'<button class="k" data-k="B" aria-label="ลบ"'+d+'>⌫</button><button class="k go" data-k="E" style="grid-column:span 4"'+d+'>ยืนยัน</button></div>';
+}
+function stopT(){clearInterval(timer);timer=null}
+function send(d){if(!R)return;R.emit('g',d).catch(function(e){setMsg('ส่งข้อมูลไม่สำเร็จ ('+(e&&e.code||'error')+')')})}
+function setMsg(m){S.msg=m;var e=$('msg');if(e)e.textContent=m}
+function other(){if(!R)return null;var ps=R.peers(),want=S.me===0?2:1;for(var i=0;i<ps.length;i++){var p=ps[i];if(!p.sameTab&&p.presence&&p.presence.seat===want)return p}return null}
+function canType(){return (S.phase==='set'&&!S.ready)||(S.phase==='play'&&S.turn===S.me&&!S.paused&&!S.awaiting)}
+function col(p){return p===0?'a':'b'}
+
+function render(){
+  var s=S,h='';
+  if(s.phase==='lobby'){
+    h='<h1>ดวลเลข<i>ลับ</i></h1><div class="math">∀ i ≠ j : xᵢ ≠ xⱼ ,  xᵢ ∈ {0, 1, …, 9}</div>'+
+    '<div class="card"><p style="color:var(--ink);font-weight:600">ผู้เล่น 2 คน ใช้รหัสห้องเดียวกัน แต่เลือกที่นั่งคนละที่</p>'+
+    '<input id="code" maxlength="12" value="'+myCode+'" aria-label="รหัสห้อง"><div style="margin-top:10px">'+
+    '<button class="btn" data-seat="1">เป็นผู้เล่น 1</button><button class="btn b" data-seat="2">เป็นผู้เล่น 2</button></div>'+
+    '<div class="msg" id="msg">'+s.msg+'</div></div>'+
+    '<div class="card" style="text-align:left"><p>กติกา: ตั้งเลขลับของตัวเอง แล้วสลับกันเดาเลขของอีกฝ่าย ตาละ 30 วินาที ใครเดาถูกก่อนชนะ หยุดเกมชั่วคราวได้</p>'+
+    '<div class="legend"><span><b style="background:var(--g)"></b>เลขถูก ตำแหน่งถูก</span><span><b style="background:var(--y)"></b>เลขถูก ตำแหน่งผิด</span><span><b style="background:var(--x)"></b>ไม่มีเลขนี้</span></div></div>';
+  }else if(s.phase==='wait'){
+    h='<h1>ห้อง <span class="code">'+s.code+'</span></h1><p>คุณคือ <span class="chip" style="background:var(--'+col(s.me)+')">ผู้เล่น '+(s.me+1)+'</span> ส่งรหัสห้องให้เพื่อนแล้วรอเข้าห้อง</p><div class="card">';
+    if(s.me===0)h+='<p style="color:var(--ink);font-weight:600">เลือกจำนวนหลัก</p>'+[3,4,5].map(function(n){return '<button class="btn'+(n===s.n?' sel':' alt')+'" data-mode="'+n+'">'+n+' หลัก</button>'}).join('');
+    else h+='<p style="color:var(--ink);font-weight:600">โหมดถูกกำหนดโดยผู้เล่น 1</p>';
+    h+='<p>รอผู้เล่น '+(s.me===0?2:1)+' เข้าห้อง…</p><div class="msg" id="msg">'+s.msg+'</div><button class="btn alt" data-act="leave">ออกจากห้อง</button></div>';
+  }else if(s.phase==='set'){
+    h='<h1>ตั้งเลขลับ '+s.n+' หลัก</h1><p>เลขไม่ซ้ำกัน อีกฝ่ายจะไม่เห็นเลขของคุณ</p><div class="card">'+tiles(s.ready?s.secret:s.cur,s.n,null,true);
+    if(s.ready)h+='<p style="color:var(--ink);font-weight:600">ตั้งเลขแล้ว รอคู่ต่อสู้…</p>';
+    else h+='<div class="msg" id="msg">'+s.msg+'</div>'+pad(true);
+    h+='</div>';
+  }else{
+    var done=s.phase==='end',mine=s.turn===s.me;
+    if(done)h='<div class="win" style="color:var(--'+col(s.win)+')">'+(s.win===s.me?'คุณชนะ!':'คุณแพ้ ผู้เล่น '+(s.win+1)+' เดาถูกก่อน')+'</div><p>เลขลับของผู้เล่น 1 คือ '+(s.sec[0]||'…')+' และของผู้เล่น 2 คือ '+(s.sec[1]||'…')+'</p>';
+    else h='<h1 style="font-size:1.4rem">'+(mine?'ตาของคุณ':'รอผู้เล่น '+(s.turn+1)+' เดา')+'</h1><p>คุณคือ <span class="chip" style="background:var(--'+col(s.me)+')">ผู้เล่น '+(s.me+1)+'</span> ห้อง '+s.code+'</p>';
+    if(s.paused&&!done)h+='<div class="pause">⏸ ผู้เล่น '+(s.pausedBy+1)+' หยุดเกมไว้ เวลาหยุดนับ</div>';
+    h+='<div class="cols">';
+    [s.me,1-s.me].forEach(function(q){
+      var act=!done&&s.turn===q;
+      h+='<div class="col p'+q+(act?' act':'')+'"><h2>'+(q===s.me?'คุณ':'คู่ต่อสู้')+' (ผู้เล่น '+(q+1)+')</h2>';
+      s.hist[q].forEach(function(x){h+=tiles(x.g,s.n,x.r.split(''))});
+      if(act)h+=tiles(q===s.me?s.cur:'',s.n,null)+'<div class="bar" id="bar"><i></i></div><div class="time" id="time">'+s.t+' วิ</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+    if(done)h+='<div style="margin-top:14px"><button class="btn" data-act="rematch">Rematch</button><button class="btn alt" data-act="leave">ออกจากห้อง</button></div>';
+    else h+='<div class="msg" id="msg">'+s.msg+'</div>'+pad(canType())+'<button class="btn alt" data-act="pause"'+(s.awaiting&&!s.paused?' disabled':'')+'>'+(s.paused?'▶ เล่นต่อ':'⏸ หยุดเกม')+'</button>';
+  }
+  app.innerHTML=h;
+  if(s.phase==='play')tick();
+}
+function tick(){
+  var tm=$('time'),bar=$('bar');if(!tm)return;
+  tm.textContent=S.t+' วิ';
+  bar.className='bar'+(S.t<=10?' low':'');
+  bar.firstElementChild.style.width=(S.t/30*100)+'%';
+}
+function startPlay(){
+  S.phase='play';S.turn=0;S.hist=[[],[]];S.cur='';S.t=30;S.paused=false;S.awaiting=false;S.skip=false;S.win=-1;S.msg='';
+  stopT();
+  timer=setInterval(function(){
+    if(S.phase!=='play'||S.paused)return;
+    if(S.t>0)S.t--;
+    tick();
+    if(S.t===0&&S.turn===S.me&&!S.awaiting&&!S.skip){S.skip=true;send({t:'skip',s:S.me})}
+  },1000);
+  render();
+}
+function flip(){S.turn=1-S.turn;S.t=30;S.skip=false;S.cur='';S.awaiting=false}
+function checkStart(){var o=other();if(S.phase==='set'&&S.ready&&o&&o.presence.ready===true)startPlay()}
+
+function onMsg(m){
+  var d=m.data;if(!d||typeof d!=='object')return;
+  if(d.s!==0&&d.s!==1&&d.t!=='rematch')return;
+  if(d.t==='guess'){
+    if(S.phase!=='play'||S.paused||d.s!==S.turn||S.me===d.s||!valid(d.g))return;
+    send({t:'res',s:S.me,g:d.g,r:evalG(d.g,S.secret).join(''),w:d.g===S.secret});
+  }else if(d.t==='res'){
+    if(S.phase!=='play'||d.s===S.turn||!valid(d.g)||typeof d.r!=='string'||!/^[gyx]+$/.test(d.r)||d.r.length!==S.n)return;
+    S.hist[S.turn].push({g:d.g,r:d.r});
+    if(d.w===true){S.phase='end';S.win=S.turn;stopT();S.awaiting=false;S.cur='';S.sec[S.me]=S.secret;send({t:'reveal',s:S.me,v:S.secret})}
+    else flip();
+    render();
+  }else if(d.t==='skip'){
+    if(S.phase!=='play'||d.s!==S.turn)return;
+    S.msg='หมดเวลา ข้ามตาของผู้เล่น '+(d.s+1);flip();render();
+  }else if(d.t==='pause'){
+    if(S.phase!=='play')return;S.paused=true;S.pausedBy=d.s;render();
+  }else if(d.t==='resume'){
+    if(S.phase!=='play')return;S.paused=false;S.awaiting=false;render();
+  }else if(d.t==='reveal'){
+    if(valid(d.v)){S.sec[d.s]=d.v;if(S.phase==='end')render()}
+  }else if(d.t==='rematch'){
+    if(S.phase!=='end'&&S.phase!=='play')return;
+    stopT();S.phase='set';S.secret='';S.ready=false;S.sec=['',''];S.hist=[[],[]];S.cur='';S.paused=false;S.awaiting=false;S.win=-1;S.msg='';
+    R.presence({ready:false});render();
+  }
+}
+function onPeers(){
+  if(!R||S.phase==='lobby')return;
+  var ps=R.peers(),mine=null,i;
+  for(i=0;i<ps.length;i++)if(ps[i].isMe&&ps[i].sameTab)mine=ps[i];
+  for(i=0;i<ps.length;i++){
+    var p=ps[i];
+    if(!p.sameTab&&p.presence&&p.presence.seat===S.me+1){
+      var pt=p.presence.t||0;
+      if(pt<S.t0||(pt===S.t0&&mine&&p.peer<mine.peer)){leave('ที่นั่งนี้มีคนใช้แล้ว เลือกที่นั่งอีกฝั่ง');return}
+    }
+  }
+  var o=other();
+  if(!o){
+    if(S.phase==='set'||S.phase==='play'||S.phase==='end'){stopT();S.phase='wait';S.ready=false;S.msg='ผู้เล่นอีกฝ่ายออกจากห้อง';R.presence({ready:false});render()}
+    return;
+  }
+  if(S.phase==='wait'){
+    var mode=S.me===0?S.n:o.presence.mode;
+    if(mode===3||mode===4||mode===5){S.n=mode;S.phase='set';S.cur='';S.secret='';S.ready=false;S.msg='';render()}
+  }
+  checkStart();
+}
+function leave(msg){
+  stopT();
+  if(R){R.leave().catch(function(){});R=null}
+  S.phase='lobby';S.msg=msg||'';S.ready=false;render();
+}
+async function joinSeat(seat){
+  var code=($('code').value||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);
+  if(!code)return setMsg('ใส่รหัสห้องก่อน');
+  setMsg('กำลังเชื่อมต่อ…');
+  try{
+    var room=window.claude&&await window.claude.use('room');
+    if(!room)throw new Error('none');
+    R=await room.join('duel-'+code);
+  }catch(e){R=null;return setMsg('เชื่อมต่อแบบเรียลไทม์ไม่ได้ ต้องเปิดลิงก์ขณะล็อกอิน Claude อยู่')}
+  S.me=seat-1;S.code=code;S.t0=Date.now();S.phase='wait';S.msg='';S.ready=false;
+  R.on('g',onMsg);R.onPeers(onPeers);
+  R.presence({seat:seat,t:S.t0,mode:seat===1?S.n:null,ready:false});
+  render();
+}
+function input(k){
+  if(!canType())return;
+  if(k==='B'){S.cur=S.cur.slice(0,-1);S.msg='';return render()}
+  if(k==='E'){
+    if(S.cur.length<S.n)return setMsg('ต้องใส่ให้ครบ '+S.n+' หลัก');
+    if(S.phase==='set'){S.secret=S.cur;S.cur='';S.ready=true;S.msg='';R.presence({ready:true});render();checkStart();return}
+    S.awaiting=true;S.msg='';send({t:'guess',s:S.me,g:S.cur});render();return;
+  }
+  if(S.cur.length>=S.n)return;
+  if(S.cur.indexOf(k)>-1)return setMsg('เลข '+k+' ซ้ำ ใช้เลขแต่ละตัวได้ครั้งเดียว');
+  S.cur+=k;S.msg='';render();
+}
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.seat)joinSeat(+b.dataset.seat);
+  else if(b.dataset.mode){S.n=+b.dataset.mode;R.presence({mode:S.n});render()}
+  else if(b.dataset.k)input(b.dataset.k);
+  else if(b.dataset.act==='leave')leave('');
+  else if(b.dataset.act==='rematch')send({t:'rematch'});
+  else if(b.dataset.act==='pause')send({t:S.paused?'resume':'pause',s:S.me});
+});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter')joinSeat(1);return}
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();input(e.key)}
+  else if(e.key==='Backspace'){e.preventDefault();input('B')}
+  else if(e.key==='Enter'){e.preventDefault();input('E')}
+});
+render();
+})();
+</script>
+</body>
+</html>
